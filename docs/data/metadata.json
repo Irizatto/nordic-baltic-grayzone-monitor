@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T07:58:16.933861+00:00",
+  "generated_at": "2026-12-06T20:06:09.072663+00:00",
   "mode": "live",
   "sources": [
     "barentswatch",
@@ -9,15 +9,15 @@
   "source_status": {
     "digitraffic": {
       "status": "ok",
-      "timestamp": "2026-11-22T14:19:45.062416+00:00",
-      "records_fetched": 655,
-      "records_published": 108
+      "timestamp": "2026-12-06T20:05:52.328868+00:00",
+      "records_fetched": 774,
+      "records_published": 109
     },
     "barentswatch": {
       "status": "ok",
-      "timestamp": "2026-11-22T14:19:46.935640+00:00",
-      "records_fetched": 1873,
-      "records_published": 42
+      "timestamp": "2026-12-06T20:05:54.371689+00:00",
+      "records_fetched": 1790,
+      "records_published": 41
     },
     "gfw_sar": {
       "status": "error_kept_old_data",
@@ -28,14 +28,14 @@
     },
     "emodnet": {
       "status": "ok",
-      "timestamp": "2026-12-06T07:57:55.253687+00:00",
+      "timestamp": "2026-12-06T20:05:39.646077+00:00",
       "records_fetched": 1472,
       "records_published": 1472,
       "detail": "EMODnet WFS infrastructure snapshot; public-source coverage and precision vary by originator."
     },
     "helcom": {
       "status": "ok",
-      "timestamp": "2026-12-06T07:58:03.314567+00:00",
+      "timestamp": "2026-12-06T20:05:48.830591+00:00",
       "records_fetched": 188,
       "records_published": 187,
       "detail": "HELCOM MADS Marine Protected Areas public GeoJSON snapshot."
