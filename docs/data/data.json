@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "generated_at": "2026-12-06T20:06:09.072663+00:00",
+    "generated_at": "2026-12-06T21:05:06.731824+00:00",
     "mode": "live",
     "sources": [
       "barentswatch",
@@ -22,31 +22,1423 @@
       },
       "gfw_sar": {
         "status": "error_kept_old_data",
-        "timestamp": "2026-12-06T07:58:10.405973+00:00",
+        "timestamp": "2026-12-06T21:05:01.429680+00:00",
         "records_fetched": 0,
         "records_published": 3356,
         "detail": "GFW request unavailable; previous published SAR should be retained: 404 Client Error: Not Found for url: https://gateway.api.globalfishingwatch.org/v3/4wings/report?spatial-resolution=HIGH&temporal-resolution=HOURLY&datasets%5B0%5D=public-global-sar-presence%3Alatest&date-range=2026-11-29%2C2026-12-06&format=JSON&filters%5B0%5D=matched%3D%27true%27&group-by=VESSEL_ID Reused 3356 previous detections."
       },
       "emodnet": {
-        "status": "ok",
-        "timestamp": "2026-12-06T20:05:39.646077+00:00",
-        "records_fetched": 1472,
+        "status": "error_kept_old_data",
+        "timestamp": "2026-12-06T20:47:14.504912+00:00",
+        "records_fetched": 0,
         "records_published": 1472,
         "detail": "EMODnet WFS infrastructure snapshot; public-source coverage and precision vary by originator."
       },
       "helcom": {
         "status": "ok",
-        "timestamp": "2026-12-06T20:05:48.830591+00:00",
+        "timestamp": "2026-12-06T21:04:53.825763+00:00",
         "records_fetched": 188,
         "records_published": 187,
         "detail": "HELCOM MADS Marine Protected Areas public GeoJSON snapshot."
       }
     },
     "fallbacks": [
-      "Mock records remain clearly labelled when a live source or credential is unavailable."
+      "Mock records remain clearly labelled when a live source or credential is unavailable.",
+      "cables: No valid live EMODnet features were returned; existing snapshot retained. emodnet:bshcontiscables: RuntimeError: EMODnet request failed after 3 attempts: HTTPSConnectionPool(host='ows.emodnet-humanactivities.eu', port=443): Read timed out. (read timeout=60) | emodnet:pcablesbshcontis: RuntimeError: EMODnet request failed after 3 attempts: HTTPSConnectionPool(host='ows.emodnet-humanactivities.eu', port=443): Read timed out. (read timeout=60) | emodnet:pcablesnve: RuntimeError: EMODnet request failed after 3 attempts: HTTPSConnectionPool(host='ows.emodnet-humanactivities.eu', port=443): Read timed out. (read timeout=60)",
+      "pipelines: No valid live EMODnet features were returned; existing snapshot retained. emodnet:pipelines: RuntimeError: EMODnet request failed after 3 attempts: HTTPSConnectionPool(host='ows.emodnet-humanactivities.eu', port=443): Read timed out. (read timeout=60)",
+      "ports: No valid live EMODnet features were returned; existing snapshot retained. emodnet:portlocations: RuntimeError: EMODnet request failed after 3 attempts: HTTPSConnectionPool(host='ows.emodnet-humanactivities.eu', port=443): Read timed out. (read timeout=60)",
+      "windfarms: No valid live EMODnet features were returned; existing snapshot retained. emodnet:windfarmspoly: RuntimeError: EMODnet request failed after 3 attempts: 522 Server Error: <none> for url: https://ows.emodnet-humanactivities.eu/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=emodnet%3Awindfarmspoly&bbox=9.0%2C53.5%2C31.0%2C66.0%2CEPSG%3A4326&srsName=EPSG%3A4326&outputFormat=application%2Fjson&count=1000&startIndex=0"
     ]
   },
   "vessels": [
+    {
+      "mmsi": "230992650",
+      "imo": "0",
+      "name": "URSUS",
+      "callsign": "OIRM",
+      "flag": null,
+      "ship_type": "cargo",
+      "lat": 60.161462,
+      "lon": 24.92335,
+      "speed": 0.0,
+      "course": 0.1,
+      "heading": 134.0,
+      "timestamp": "2026-12-06T10:13:10.760000+00:00",
+      "source": "digitraffic",
+      "risk_score": 10,
+      "risk_level": "High Review Priority",
+      "triggered_rules": [
+        {
+          "rule_id": "infra_proximity_1km",
+          "points": 3,
+          "evidence": "0.9 km from pipeline EMODnet pipeline pipelines.39"
+        },
+        {
+          "rule_id": "zigzag_or_anchor_drag_proxy",
+          "points": 2,
+          "evidence": "Repeated large course changes in stored AIS positions"
+        },
+        {
+          "rule_id": "identity_change",
+          "points": 3,
+          "evidence": "Identity field changed compared with stored AIS position"
+        },
+        {
+          "rule_id": "repeat_sensitive_area_presence",
+          "points": 2,
+          "evidence": "Repeated stored presence inside a sensitive-area bounding box"
+        }
+      ],
+      "nearest_infrastructure": {
+        "name": "EMODnet pipeline pipelines.39",
+        "type": "pipeline",
+        "distance_km": 0.9
+      }
+    },
+    {
+      "mmsi": "230151360",
+      "imo": "0",
+      "name": "ARAMIS",
+      "callsign": "OH9009",
+      "flag": null,
+      "ship_type": "cargo",
+      "lat": 60.314493,
+      "lon": 25.552088,
+      "speed": 0.0,
+      "course": 185.3,
+      "heading": 511.0,
+      "timestamp": "2026-12-06T20:05:45.562000+00:00",
+      "source": "digitraffic",
+      "risk_score": 9,
+      "risk_level": "High Review Priority",
+      "triggered_rules": [
+        {
+          "rule_id": "infra_proximity_5km",
+          "points": 2,
+          "evidence": "1.2 km from pipeline EMODnet pipeline pipelines.98"
+        },
+        {
+          "rule_id": "zigzag_or_anchor_drag_proxy",
+          "points": 2,
+          "evidence": "Repeated large course changes in stored AIS positions"
+        },
+        {
+          "rule_id": "identity_change",
+          "points": 3,
+          "evidence": "Identity field changed compared with stored AIS position"
+        },
+        {
+          "rule_id": "repeat_sensitive_area_presence",
+          "points": 2,
+          "evidence": "Repeated stored presence inside a sensitive-area bounding box"
+        }
+      ],
+      "nearest_infrastructure": {
+        "name": "EMODnet pipeline pipelines.98",
+        "type": "pipeline",
+        "distance_km": 1.2
+      }
+    },
+    {
+      "mmsi": "257974900",
+      "imo": null,
+      "name": "TRITON",
+      "callsign": null,
+      "flag": null,
+      "ship_type": "cargo",
+      "lat": 68.235235,
+      "lon": 14.580705,
+      "speed": 0.0,
+      "course": 0.0,
+      "heading": 0.0,
+      "timestamp": "2026-12-06T20:05:47+00:00",
+      "source": "barentswatch",
+      "risk_score": 8,
+      "risk_level": "High Review Priority",
+      "triggered_rules": [
+        {
+          "rule_id": "infra_proximity_1km",
+          "points": 3,
+          "evidence": "0.2 km from cable EMODnet cable pcablesnve.496"
+        },
+        {
+          "rule_id": "ais_gap_6h",
+          "points": 2,
+          "evidence": "AIS reporting gap of 16.7 hours"
+        },
+        {
+          "rule_id": "identity_change",
+          "points": 3,
+          "evidence": "Identity field changed compared with stored AIS position"
+        }
+      ],
+      "nearest_infrastructure": {
+        "name": "EMODnet cable pcablesnve.496",
+        "type": "cable",
+        "distance_km": 0.2
+      }
+    },
+    {
+      "mmsi": "258026620",
+      "imo": null,
+      "name": "TRITON",
+      "callsign": null,
+      "flag": null,
+      "ship_type": "cargo",
+      "lat": 68.087142,
+      "lon": 13.632825,
+      "speed": 0.2,
+      "course": 145.0,
+      "heading": 0.0,
+      "timestamp": "2026-12-06T20:05:51+00:00",
+      "source": "barentswatch",
+      "risk_score": 8,
+      "risk_level": "High Review Priority",
+      "triggered_rules": [
+        {
+          "rule_id": "infra_proximity_1km",
+          "points": 3,
+          "evidence": "0.3 km from cable EMODnet cable pcablesnve.703"
+        },
+        {
+          "rule_id": "ais_gap_6h",
+          "points": 2,
+          "evidence": "AIS reporting gap of 16.7 hours"
+        },
+        {
+          "rule_id": "identity_change",
+          "points": 3,
+          "evidence": "Identity field changed compared with stored AIS position"
+        }
+      ],
+      "nearest_infrastructure": {
+        "name": "EMODnet cable pcablesnve.703",
+        "type": "cable",
+        "distance_km": 0.3
+      }
+    },
+    {
+      "mmsi": "230993760",
+      "imo": "0",
+      "name": "KUHA",
+      "callsign": "OF-2451",
+      "flag": null,
+      "ship_type": "tug",
+      "lat": 60.237577,
+      "lon": 20.020067,
+      "speed": 0.0,
+      "course": 216.8,
+      "heading": 271.0,
+      "timestamp": "2026-12-06T20:05:45.734000+00:00",
+      "source": "digitraffic",
+      "risk_score": 8,
+      "risk_level": "High Review Priority",
+      "triggered_rules": [
+        {
+          "rule_id": "infra_proximity_1km",
+          "points": 3,
+          "evidence": "0.1 km from pipeline EMODnet pipeline pipelines.322"
+        },
+        {
+          "rule_id": "zigzag_or_anchor_drag_proxy",
+          "points": 2,
+          "evidence": "Repeated large course changes in stored AIS positions"
+        },
+        {
+          "rule_id": "identity_change",
+          "points": 3,
+          "evidence": "Identity field changed compared with stored AIS position"
+        },
+        {
+          "rule_id": "repeat_sensitive_area_presence",
+          "points": 2,
+          "evidence": "Repeated stored presence inside a sensitive-area bounding box"
+        }
+      ],
+      "nearest_infrastructure": {
+        "name": "EMODnet pipeline pipelines.322",
+        "type": "pipeline",
+        "distance_km": 0.1
+      }
+    },
+    {
+      "mmsi": "230018670",
+      "imo": "0",
+      "name": "PILOT L-146",
+      "callsign": "OJ8002",
+      "flag": null,
+      "ship_type": "service",
+      "lat": 60.796475,
+      "lon": 21.37676,
+      "speed": 0.0,
+      "course": 164.5,
+      "heading": 511.0,
+      "timestamp": "2026-12-06T20:05:45.734000+00:00",
+      "source": "digitraffic",
+      "risk_score": 8,
+      "risk_level": "High Review Priority",
+      "triggered_rules": [
+        {
+          "rule_id": "infra_proximity_1km",
+          "points": 3,
+          "evidence": "0.9 km from pipeline EMODnet pipeline pipelines.300"
+        },
+        {
+          "rule_id": "zigzag_or_anchor_drag_proxy",
+          "points": 2,
+          "evidence": "Repeated large course changes in stored AIS positions"
+        },
+        {
+          "rule_id": "identity_change",
+          "points": 3,
+          "evidence": "Identity field changed compared with stored AIS position"
+        },
+        {
+          "rule_id": "repeat_sensitive_area_presence",
+          "points": 2,
+          "evidence": "Repeated stored presence inside a sensitive-area bounding box"
+        }
+      ],
+      "nearest_infrastructure": {
+        "name": "EMODnet pipeline pipelines.300",
+        "type": "pipeline",
+        "distance_km": 0.9
+      }
+    },
+    {
+      "mmsi": "230093090",
+      "imo": "0",
+      "name": "PILOT L243",
+      "callsign": "OH6348",
+      "flag": null,
+      "ship_type": "service",
+      "lat": 60.275413,
+      "lon": 26.445533,
+      "speed": 0.0,
+      "course": 241.9,
+      "heading": 212.0,
+      "timestamp": "2026-12-06T20:05:43.139000+00:00",
+      "source": "digitraffic",
+      "risk_score": 8,
+      "risk_level": "High Review Priority",
+      "triggered_rules": [
+        {
+          "rule_id": "infra_proximity_1km",
+          "points": 3,
+          "evidence": "0.2 km from pipeline EMODnet pipeline pipelines.468"
+        },
+        {
+          "rule_id": "zigzag_or_anchor_drag_proxy",
+          "points": 2,
+          "evidence": "Repeated large course changes in stored AIS positions"
+        },
+        {
+          "rule_id": "identity_change",
+          "points": 3,
+          "evidence": "Identity field changed compared with stored AIS position"
+        },
+        {
+          "rule_id": "repeat_sensitive_area_presence",
+          "points": 2,
+          "evidence": "Repeated stored presence inside a sensitive-area bounding box"
+        }
+      ],
+      "nearest_infrastructure": {
+        "name": "EMODnet pipeline pipelines.468",
+        "type": "pipeline",
+        "distance_km": 0.2
+      }
+    },
+    {
+      "mmsi": "230113940",
+      "imo": "0",
+      "name": "PILOT L133",
+      "callsign": "OG-8951",
+      "flag": null,
+      "ship_type": "service",
+      "lat": 60.275123,
+      "lon": 26.445568,
+      "speed": 0.0,
+      "course": 327.3,
+      "heading": 227.0,
+      "timestamp": "2026-12-06T20:05:49.496000+00:00",
+      "source": "digitraffic",
+      "risk_score": 8,
+      "risk_level": "High Review Priority",
+      "triggered_rules": [
+        {
+          "rule_id": "infra_proximity_1km",
+          "points": 3,
+          "evidence": "0.2 km from pipeline EMODnet pipeline pipelines.468"
+        },
+        {
+          "rule_id": "zigzag_or_anchor_drag_proxy",
+          "points": 2,
+          "evidence": "Repeated large course changes in stored AIS positions"
+        },
+        {
+          "rule_id": "identity_change",
+          "points": 3,
+          "evidence": "Identity field changed compared with stored AIS position"
+        },
+        {
+          "rule_id": "repeat_sensitive_area_presence",
+          "points": 2,
+          "evidence": "Repeated stored presence inside a sensitive-area bounding box"
+        }
+      ],
+      "nearest_infrastructure": {
+        "name": "EMODnet pipeline pipelines.468",
+        "type": "pipeline",
+        "distance_km": 0.2
+      }
+    },
+    {
+      "mmsi": "230055040",
+      "imo": "0",
+      "name": "MIINA",
+      "callsign": "OH-3114",
+      "flag": null,
+      "ship_type": "service",
+      "lat": 60.14894,
+      "lon": 25.035773,
+      "speed": 0.0,
+      "course": 360.0,
+      "heading": 511.0,
+      "timestamp": "2026-12-06T20:02:53.809000+00:00",
+      "source": "digitraffic",
+      "risk_score": 8,
+      "risk_level": "High Review Priority",
+      "triggered_rules": [
+        {
+          "rule_id": "infra_proximity_1km",
+          "points": 3,
+          "evidence": "0.3 km from pipeline EMODnet pipeline pipelines.264"
+        },
+        {
+          "rule_id": "zigzag_or_anchor_drag_proxy",
+          "points": 2,
+          "evidence": "Repeated large course changes in stored AIS positions"
+        },
+        {
+          "rule_id": "identity_change",
+          "points": 3,
+          "evidence": "Identity field changed compared with stored AIS position"
+        },
+        {
+          "rule_id": "repeat_sensitive_area_presence",
+          "points": 2,
+          "evidence": "Repeated stored presence inside a sensitive-area bounding box"
+        }
+      ],
+      "nearest_infrastructure": {
+        "name": "EMODnet pipeline pipelines.264",
+        "type": "pipeline",
+        "distance_km": 0.3
+      }
+    },
+    {
+      "mmsi": "230109470",
+      "imo": "0",
+      "name": "PILOT L129",
+      "callsign": null,
+      "flag": null,
+      "ship_type": "service",
+      "lat": 59.808843,
+      "lon": 22.910578,
+      "speed": 0.0,
+      "course": 200.3,
+      "heading": 153.0,
+      "timestamp": "2026-12-06T20:05:44.720000+00:00",
+      "source": "digitraffic",
+      "risk_score": 8,
+      "risk_level": "High Review Priority",
+      "triggered_rules": [
+        {
+          "rule_id": "infra_proximity_1km",
+          "points": 3,
+          "evidence": "0.0 km from pipeline EMODnet pipeline pipelines.231"
+        },
+        {
+          "rule_id": "zigzag_or_anchor_drag_proxy",
+          "points": 2,
+          "evidence": "Repeated large course changes in stored AIS positions"
+        },
+        {
+          "rule_id": "identity_change",
+          "points": 3,
+          "evidence": "Identity field changed compared with stored AIS position"
+        },
+        {
+          "rule_id": "repeat_sensitive_area_presence",
+          "points": 2,
+          "evidence": "Repeated stored presence inside a sensitive-area bounding box"
+        }
+      ],
+      "nearest_infrastructure": {
+        "name": "EMODnet pipeline pipelines.231",
+        "type": "pipeline",
+        "distance_km": 0.0
+      }
+    },
+    {
+      "mmsi": "230045250",
+      "imo": "0",
+      "name": "PILOT L148",
+      "callsign": "OH2244",
+      "flag": null,
+      "ship_type": "service",
+      "lat": 59.782248,
+      "lon": 21.370548,
+      "speed": 0.0,
+      "course": 190.5,
+      "heading": 215.0,
+      "timestamp": "2026-12-06T20:05:49.311000+00:00",
+      "source": "digitraffic",
+      "risk_score": 8,
+      "risk_level": "High Review Priority",
+      "triggered_rules": [
+        {
+          "rule_id": "infra_proximity_1km",
+          "points": 3,
+          "evidence": "0.3 km from pipeline EMODnet pipeline pipelines.497"
+        },
+        {
+          "rule_id": "zigzag_or_anchor_drag_proxy",
+          "points": 2,
+          "evidence": "Repeated large course changes in stored AIS positions"
+        },
+        {
+          "rule_id": "identity_change",
+          "points": 3,
+          "evidence": "Identity field changed compared with stored AIS position"
+        },
+        {
+          "rule_id": "repeat_sensitive_area_presence",
+          "points": 2,
+          "evidence": "Repeated stored presence inside a sensitive-area bounding box"
+        }
+      ],
+      "nearest_infrastructure": {
+        "name": "EMODnet pipeline pipelines.497",
+        "type": "pipeline",
+        "distance_km": 0.3
+      }
+    },
+    {
+      "mmsi": "230991780",
+      "imo": "0",
+      "name": "JOONAS",
+      "callsign": "OI4812",
+      "flag": null,
+      "ship_type": "tug",
+      "lat": 61.133487,
+      "lon": 21.440552,
+      "speed": 0.0,
+      "course": 199.5,
+      "heading": 132.0,
+      "timestamp": "2026-12-06T20:05:43.579000+00:00",
+      "source": "digitraffic",
+      "risk_score": 8,
+      "risk_level": "High Review Priority",
+      "triggered_rules": [
+        {
+          "rule_id": "infra_proximity_1km",
+          "points": 3,
+          "evidence": "0.8 km from pipeline EMODnet pipeline pipelines.336"
+        },
+        {
+          "rule_id": "zigzag_or_anchor_drag_proxy",
+          "points": 2,
+          "evidence": "Repeated large course changes in stored AIS positions"
+        },
+        {
+          "rule_id": "identity_change",
+          "points": 3,
+          "evidence": "Identity field changed compared with stored AIS position"
+        },
+        {
+          "rule_id": "repeat_sensitive_area_presence",
+          "points": 2,
+          "evidence": "Repeated stored presence inside a sensitive-area bounding box"
+        }
+      ],
+      "nearest_infrastructure": {
+        "name": "EMODnet pipeline pipelines.336",
+        "type": "pipeline",
+        "distance_km": 0.8
+      }
+    },
+    {
+      "mmsi": "230060890",
+      "imo": "0",
+      "name": "PILOT L150",
+      "callsign": "OH3640",
+      "flag": null,
+      "ship_type": "service",
+      "lat": 60.275177,
+      "lon": 26.445463,
+      "speed": 0.0,
+      "course": 137.9,
+      "heading": 224.0,
+      "timestamp": "2026-12-06T20:05:43.387000+00:00",
+      "source": "digitraffic",
+      "risk_score": 8,
+      "risk_level": "High Review Priority",
+      "triggered_rules": [
+        {
+          "rule_id": "infra_proximity_1km",
+          "points": 3,
+          "evidence": "0.2 km from pipeline EMODnet pipeline pipelines.468"
+        },
+        {
+          "rule_id": "zigzag_or_anchor_drag_proxy",
+          "points": 2,
+          "evidence": "Repeated large course changes in stored AIS positions"
+        },
+        {
+          "rule_id": "identity_change",
+          "points": 3,
+          "evidence": "Identity field changed compared with stored AIS position"
+        },
+        {
+          "rule_id": "repeat_sensitive_area_presence",
+          "points": 2,
+          "evidence": "Repeated stored presence inside a sensitive-area bounding box"
+        }
+      ],
+      "nearest_infrastructure": {
+        "name": "EMODnet pipeline pipelines.468",
+        "type": "pipeline",
+        "distance_km": 0.2
+      }
+    },
+    {
+      "mmsi": "230983340",
+      "imo": "0",
+      "name": "RESCUE JANNE MALEN",
+      "callsign": "OJKK",
+      "flag": null,
+      "ship_type": "service",
+      "lat": 60.798037,
+      "lon": 21.386558,
+      "speed": 0.0,
+      "course": 193.2,
+      "heading": 333.0,
+      "timestamp": "2026-12-06T20:01:35.222000+00:00",
+      "source": "digitraffic",
+      "risk_score": 8,
+      "risk_level": "High Review Priority",
+      "triggered_rules": [
+        {
+          "rule_id": "infra_proximity_1km",
+          "points": 3,
+          "evidence": "0.8 km from pipeline EMODnet pipeline pipelines.44"
+        },
+        {
+          "rule_id": "zigzag_or_anchor_drag_proxy",
+          "points": 2,
+          "evidence": "Repeated large course changes in stored AIS positions"
+        },
+        {
+          "rule_id": "identity_change",
+          "points": 3,
+          "evidence": "Identity field changed compared with stored AIS position"
+        },
+        {
+          "rule_id": "repeat_sensitive_area_presence",
+          "points": 2,
+          "evidence": "Repeated stored presence inside a sensitive-area bounding box"
+        }
+      ],
+      "nearest_infrastructure": {
+        "name": "EMODnet pipeline pipelines.44",
+        "type": "pipeline",
+        "distance_km": 0.8
+      }
+    },
+    {
+      "mmsi": "230161450",
+      "imo": "0",
+      "name": "L248",
+      "callsign": "OHA2259",
+      "flag": null,
+      "ship_type": "service",
+      "lat": 60.79639,
+      "lon": 21.376828,
+      "speed": 0.1,
+      "course": 128.7,
+      "heading": 43.0,
+      "timestamp": "2026-12-06T20:05:43.579000+00:00",
+      "source": "digitraffic",
+      "risk_score": 8,
+      "risk_level": "High Review Priority",
+      "triggered_rules": [
+        {
+          "rule_id": "infra_proximity_1km",
+          "points": 3,
+          "evidence": "1.0 km from pipeline EMODnet pipeline pipelines.300"
+        },
+        {
+          "rule_id": "zigzag_or_anchor_drag_proxy",
+          "points": 2,
+          "evidence": "Repeated large course changes in stored AIS positions"
+        },
+        {
+          "rule_id": "identity_change",
+          "points": 3,
+          "evidence": "Identity field changed compared with stored AIS position"
+        },
+        {
+          "rule_id": "repeat_sensitive_area_presence",
+          "points": 2,
+          "evidence": "Repeated stored presence inside a sensitive-area bounding box"
+        }
+      ],
+      "nearest_infrastructure": {
+        "name": "EMODnet pipeline pipelines.300",
+        "type": "pipeline",
+        "distance_km": 1.0
+      }
+    },
+    {
+      "mmsi": "230119910",
+      "imo": "0",
+      "name": "RM-11",
+      "callsign": "OJ2643",
+      "flag": null,
+      "ship_type": "service",
+      "lat": 59.979168,
+      "lon": 23.434315,
+      "speed": 0.0,
+      "course": 297.1,
+      "heading": 231.0,
+      "timestamp": "2026-12-06T20:05:40.592000+00:00",
+      "source": "digitraffic",
+      "risk_score": 8,
+      "risk_level": "High Review Priority",
+      "triggered_rules": [
+        {
+          "rule_id": "infra_proximity_1km",
+          "points": 3,
+          "evidence": "0.4 km from pipeline EMODnet pipeline pipelines.144"
+        },
+        {
+          "rule_id": "zigzag_or_anchor_drag_proxy",
+          "points": 2,
+          "evidence": "Repeated large course changes in stored AIS positions"
+        },
+        {
+          "rule_id": "identity_change",
+          "points": 3,
+          "evidence": "Identity field changed compared with stored AIS position"
+        },
+        {
+          "rule_id": "repeat_sensitive_area_presence",
+          "points": 2,
+          "evidence": "Repeated stored presence inside a sensitive-area bounding box"
+        }
+      ],
+      "nearest_infrastructure": {
+        "name": "EMODnet pipeline pipelines.144",
+        "type": "pipeline",
+        "distance_km": 0.4
+      }
+    },
+    {
+      "mmsi": "230175570",
+      "imo": "0",
+      "name": "RESCUE WEST",
+      "callsign": "OHA4222",
+      "flag": null,
+      "ship_type": "service",
+      "lat": 60.21926,
+      "lon": 19.538542,
+      "speed": 0.0,
+      "course": 165.2,
+      "heading": 308.0,
+      "timestamp": "2026-12-06T20:05:45.174000+00:00",
+      "source": "digitraffic",
+      "risk_score": 8,
+      "risk_level": "High Review Priority",
+      "triggered_rules": [
+        {
+          "rule_id": "infra_proximity_1km",
+          "points": 3,
+          "evidence": "0.1 km from pipeline EMODnet pipeline pipelines.252"
+        },
+        {
+          "rule_id": "zigzag_or_anchor_drag_proxy",
+          "points": 2,
+          "evidence": "Repeated large course changes in stored AIS positions"
+        },
+        {
+          "rule_id": "identity_change",
+          "points": 3,
+          "evidence": "Identity field changed compared with stored AIS position"
+        },
+        {
+          "rule_id": "repeat_sensitive_area_presence",
+          "points": 2,
+          "evidence": "Repeated stored presence inside a sensitive-area bounding box"
+        }
+      ],
+      "nearest_infrastructure": {
+        "name": "EMODnet pipeline pipelines.252",
+        "type": "pipeline",
+        "distance_km": 0.1
+      }
+    },
+    {
+      "mmsi": "230017340",
+      "imo": "0",
+      "name": "PILOT L145",
+      "callsign": "OJ7875",
+      "flag": null,
+      "ship_type": "service",
+      "lat": 60.013462,
+      "lon": 23.946042,
+      "speed": 0.0,
+      "course": 258.3,
+      "heading": 27.0,
+      "timestamp": "2026-12-06T20:05:42.243000+00:00",
+      "source": "digitraffic",
+      "risk_score": 8,
+      "risk_level": "High Review Priority",
+      "triggered_rules": [
+        {
+          "rule_id": "infra_proximity_1km",
+          "points": 3,
+          "evidence": "1.0 km from pipeline Balticconnector"
+        },
+        {
+          "rule_id": "zigzag_or_anchor_drag_proxy",
+          "points": 2,
+          "evidence": "Repeated large course changes in stored AIS positions"
+        },
+        {
+          "rule_id": "identity_change",
+          "points": 3,
+          "evidence": "Identity field changed compared with stored AIS position"
+        },
+        {
+          "rule_id": "repeat_sensitive_area_presence",
+          "points": 2,
+          "evidence": "Repeated stored presence inside a sensitive-area bounding box"
+        }
+      ],
+      "nearest_infrastructure": {
+        "name": "Balticconnector",
+        "type": "pipeline",
+        "distance_km": 1.0
+      }
+    },
+    {
+      "mmsi": "230081290",
+      "imo": "0",
+      "name": "L152",
+      "callsign": "OH5309",
+      "flag": null,
+      "ship_type": "service",
+      "lat": 61.127262,
+      "lon": 21.471967,
+      "speed": 0.0,
+      "course": 115.8,
+      "heading": 175.0,
+      "timestamp": "2026-12-06T20:05:47.651000+00:00",
+      "source": "digitraffic",
+      "risk_score": 7,
+      "risk_level": "Watch",
+      "triggered_rules": [
+        {
+          "rule_id": "infra_proximity_5km",
+          "points": 2,
+          "evidence": "2.6 km from pipeline EMODnet pipeline pipelines.336"
+        },
+        {
+          "rule_id": "zigzag_or_anchor_drag_proxy",
+          "points": 2,
+          "evidence": "Repeated large course changes in stored AIS positions"
+        },
+        {
+          "rule_id": "identity_change",
+          "points": 3,
+          "evidence": "Identity field changed compared with stored AIS position"
+        },
+        {
+          "rule_id": "repeat_sensitive_area_presence",
+          "points": 2,
+          "evidence": "Repeated stored presence inside a sensitive-area bounding box"
+        }
+      ],
+      "nearest_infrastructure": {
+        "name": "EMODnet pipeline pipelines.336",
+        "type": "pipeline",
+        "distance_km": 2.6
+      }
+    },
+    {
+      "mmsi": "230163320",
+      "imo": "0",
+      "name": "VILLE 2",
+      "callsign": "OHA2562",
+      "flag": null,
+      "ship_type": "tug",
+      "lat": 60.209833,
+      "lon": 22.085498,
+      "speed": 0.0,
+      "course": 185.0,
+      "heading": 287.0,
+      "timestamp": "2026-12-06T20:05:48.345000+00:00",
+      "source": "digitraffic",
+      "risk_score": 7,
+      "risk_level": "Watch",
+      "triggered_rules": [
+        {
+          "rule_id": "infra_proximity_5km",
+          "points": 2,
+          "evidence": "4.5 km from pipeline EMODnet pipeline pipelines.123"
+        },
+        {
+          "rule_id": "zigzag_or_anchor_drag_proxy",
+          "points": 2,
+          "evidence": "Repeated large course changes in stored AIS positions"
+        },
+        {
+          "rule_id": "identity_change",
+          "points": 3,
+          "evidence": "Identity field changed compared with stored AIS position"
+        },
+        {
+          "rule_id": "repeat_sensitive_area_presence",
+          "points": 2,
+          "evidence": "Repeated stored presence inside a sensitive-area bounding box"
+        }
+      ],
+      "nearest_infrastructure": {
+        "name": "EMODnet pipeline pipelines.123",
+        "type": "pipeline",
+        "distance_km": 4.5
+      }
+    },
+    {
+      "mmsi": "230111650",
+      "imo": "0",
+      "name": "GAIA",
+      "callsign": "OF-4195",
+      "flag": null,
+      "ship_type": "service",
+      "lat": 60.442897,
+      "lon": 22.152767,
+      "speed": 0.0,
+      "course": 118.3,
+      "heading": 511.0,
+      "timestamp": "2026-12-06T20:04:21.586000+00:00",
+      "source": "digitraffic",
+      "risk_score": 7,
+      "risk_level": "Watch",
+      "triggered_rules": [
+        {
+          "rule_id": "infra_proximity_5km",
+          "points": 2,
+          "evidence": "1.3 km from pipeline EMODnet pipeline pipelines.81"
+        },
+        {
+          "rule_id": "zigzag_or_anchor_drag_proxy",
+          "points": 2,
+          "evidence": "Repeated large course changes in stored AIS positions"
+        },
+        {
+          "rule_id": "identity_change",
+          "points": 3,
+          "evidence": "Identity field changed compared with stored AIS position"
+        },
+        {
+          "rule_id": "repeat_sensitive_area_presence",
+          "points": 2,
+          "evidence": "Repeated stored presence inside a sensitive-area bounding box"
+        }
+      ],
+      "nearest_infrastructure": {
+        "name": "EMODnet pipeline pipelines.81",
+        "type": "pipeline",
+        "distance_km": 1.3
+      }
+    },
+    {
+      "mmsi": "230038800",
+      "imo": "0",
+      "name": "PILOT L241",
+      "callsign": "OJ9747",
+      "flag": null,
+      "ship_type": "service",
+      "lat": 61.126628,
+      "lon": 21.4448,
+      "speed": 0.1,
+      "course": 108.6,
+      "heading": 195.0,
+      "timestamp": "2026-12-06T20:05:48.345000+00:00",
+      "source": "digitraffic",
+      "risk_score": 7,
+      "risk_level": "Watch",
+      "triggered_rules": [
+        {
+          "rule_id": "infra_proximity_5km",
+          "points": 2,
+          "evidence": "1.3 km from pipeline EMODnet pipeline pipelines.336"
+        },
+        {
+          "rule_id": "zigzag_or_anchor_drag_proxy",
+          "points": 2,
+          "evidence": "Repeated large course changes in stored AIS positions"
+        },
+        {
+          "rule_id": "identity_change",
+          "points": 3,
+          "evidence": "Identity field changed compared with stored AIS position"
+        },
+        {
+          "rule_id": "repeat_sensitive_area_presence",
+          "points": 2,
+          "evidence": "Repeated stored presence inside a sensitive-area bounding box"
+        }
+      ],
+      "nearest_infrastructure": {
+        "name": "EMODnet pipeline pipelines.336",
+        "type": "pipeline",
+        "distance_km": 1.3
+      }
+    },
+    {
+      "mmsi": "230094210",
+      "imo": "0",
+      "name": "KAAKKOISTUULI",
+      "callsign": "OH6440",
+      "flag": null,
+      "ship_type": "service",
+      "lat": 60.206752,
+      "lon": 25.105047,
+      "speed": 0.1,
+      "course": 235.0,
+      "heading": 511.0,
+      "timestamp": "2026-12-06T20:05:51.801000+00:00",
+      "source": "digitraffic",
+      "risk_score": 7,
+      "risk_level": "Watch",
+      "triggered_rules": [
+        {
+          "rule_id": "infra_proximity_5km",
+          "points": 2,
+          "evidence": "1.0 km from pipeline EMODnet pipeline pipelines.295"
+        },
+        {
+          "rule_id": "zigzag_or_anchor_drag_proxy",
+          "points": 2,
+          "evidence": "Repeated large course changes in stored AIS positions"
+        },
+        {
+          "rule_id": "identity_change",
+          "points": 3,
+          "evidence": "Identity field changed compared with stored AIS position"
+        },
+        {
+          "rule_id": "repeat_sensitive_area_presence",
+          "points": 2,
+          "evidence": "Repeated stored presence inside a sensitive-area bounding box"
+        }
+      ],
+      "nearest_infrastructure": {
+        "name": "EMODnet pipeline pipelines.295",
+        "type": "pipeline",
+        "distance_km": 1.0
+      }
+    },
+    {
+      "mmsi": "230028670",
+      "imo": "0",
+      "name": "HECTOR",
+      "callsign": "OJ8882",
+      "flag": null,
+      "ship_type": "service",
+      "lat": 59.837735,
+      "lon": 23.294113,
+      "speed": 0.0,
+      "course": 189.8,
+      "heading": 188.0,
+      "timestamp": "2026-12-06T20:05:51.424000+00:00",
+      "source": "digitraffic",
+      "risk_score": 7,
+      "risk_level": "Watch",
+      "triggered_rules": [
+        {
+          "rule_id": "infra_proximity_5km",
+          "points": 2,
+          "evidence": "1.7 km from pipeline EMODnet pipeline pipelines.290"
+        },
+        {
+          "rule_id": "zigzag_or_anchor_drag_proxy",
+          "points": 2,
+          "evidence": "Repeated large course changes in stored AIS positions"
+        },
+        {
+          "rule_id": "identity_change",
+          "points": 3,
+          "evidence": "Identity field changed compared with stored AIS position"
+        },
+        {
+          "rule_id": "repeat_sensitive_area_presence",
+          "points": 2,
+          "evidence": "Repeated stored presence inside a sensitive-area bounding box"
+        }
+      ],
+      "nearest_infrastructure": {
+        "name": "EMODnet pipeline pipelines.290",
+        "type": "pipeline",
+        "distance_km": 1.7
+      }
+    },
+    {
+      "mmsi": "230125910",
+      "imo": "0",
+      "name": "PILOT L-139",
+      "callsign": "OJ-3545",
+      "flag": null,
+      "ship_type": "service",
+      "lat": 60.169587,
+      "lon": 24.96434,
+      "speed": 0.0,
+      "course": 159.1,
+      "heading": 180.0,
+      "timestamp": "2026-12-06T20:05:44.542000+00:00",
+      "source": "digitraffic",
+      "risk_score": 7,
+      "risk_level": "Watch",
+      "triggered_rules": [
+        {
+          "rule_id": "infra_proximity_5km",
+          "points": 2,
+          "evidence": "1.0 km from pipeline EMODnet pipeline pipelines.85"
+        },
+        {
+          "rule_id": "zigzag_or_anchor_drag_proxy",
+          "points": 2,
+          "evidence": "Repeated large course changes in stored AIS positions"
+        },
+        {
+          "rule_id": "identity_change",
+          "points": 3,
+          "evidence": "Identity field changed compared with stored AIS position"
+        },
+        {
+          "rule_id": "repeat_sensitive_area_presence",
+          "points": 2,
+          "evidence": "Repeated stored presence inside a sensitive-area bounding box"
+        }
+      ],
+      "nearest_infrastructure": {
+        "name": "EMODnet pipeline pipelines.85",
+        "type": "pipeline",
+        "distance_km": 1.0
+      }
+    },
+    {
+      "mmsi": "230025040",
+      "imo": "0",
+      "name": "TUIKKU",
+      "callsign": "OJ8590",
+      "flag": null,
+      "ship_type": "service",
+      "lat": 61.132102,
+      "lon": 21.449142,
+      "speed": 0.0,
+      "course": 38.0,
+      "heading": 35.0,
+      "timestamp": "2026-12-06T20:05:48.183000+00:00",
+      "source": "digitraffic",
+      "risk_score": 7,
+      "risk_level": "Watch",
+      "triggered_rules": [
+        {
+          "rule_id": "infra_proximity_5km",
+          "points": 2,
+          "evidence": "1.3 km from pipeline EMODnet pipeline pipelines.336"
+        },
+        {
+          "rule_id": "zigzag_or_anchor_drag_proxy",
+          "points": 2,
+          "evidence": "Repeated large course changes in stored AIS positions"
+        },
+        {
+          "rule_id": "identity_change",
+          "points": 3,
+          "evidence": "Identity field changed compared with stored AIS position"
+        },
+        {
+          "rule_id": "repeat_sensitive_area_presence",
+          "points": 2,
+          "evidence": "Repeated stored presence inside a sensitive-area bounding box"
+        }
+      ],
+      "nearest_infrastructure": {
+        "name": "EMODnet pipeline pipelines.336",
+        "type": "pipeline",
+        "distance_km": 1.3
+      }
+    },
+    {
+      "mmsi": "257934800",
+      "imo": null,
+      "name": "STADDA",
+      "callsign": null,
+      "flag": null,
+      "ship_type": "cargo",
+      "lat": 68.43345,
+      "lon": 14.81569,
+      "speed": 0.1,
+      "course": 0.0,
+      "heading": 0.0,
+      "timestamp": "2026-12-06T20:05:22+00:00",
+      "source": "barentswatch",
+      "risk_score": 6,
+      "risk_level": "Watch",
+      "triggered_rules": [
+        {
+          "rule_id": "infra_proximity_1km",
+          "points": 3,
+          "evidence": "0.5 km from cable EMODnet cable pcablesnve.116"
+        },
+        {
+          "rule_id": "identity_change",
+          "points": 3,
+          "evidence": "Identity field changed compared with stored AIS position"
+        }
+      ],
+      "nearest_infrastructure": {
+        "name": "EMODnet cable pcablesnve.116",
+        "type": "cable",
+        "distance_km": 0.5
+      }
+    },
+    {
+      "mmsi": "230991258",
+      "imo": "0",
+      "name": "TEKLA I",
+      "callsign": "OIRR",
+      "flag": null,
+      "ship_type": "unknown",
+      "lat": 60.460733,
+      "lon": 26.963883,
+      "speed": 0.0,
+      "course": 360.0,
+      "heading": 511.0,
+      "timestamp": "2026-12-06T20:05:43.428000+00:00",
+      "source": "digitraffic",
+      "risk_score": 6,
+      "risk_level": "Watch",
+      "triggered_rules": [
+        {
+          "rule_id": "infra_proximity_1km",
+          "points": 3,
+          "evidence": "0.1 km from pipeline EMODnet pipeline pipelines.390"
+        },
+        {
+          "rule_id": "zigzag_or_anchor_drag_proxy",
+          "points": 2,
+          "evidence": "Repeated large course changes in stored AIS positions"
+        },
+        {
+          "rule_id": "identity_change",
+          "points": 3,
+          "evidence": "Identity field changed compared with stored AIS position"
+        },
+        {
+          "rule_id": "repeat_sensitive_area_presence",
+          "points": 2,
+          "evidence": "Repeated stored presence inside a sensitive-area bounding box"
+        }
+      ],
+      "nearest_infrastructure": {
+        "name": "EMODnet pipeline pipelines.390",
+        "type": "pipeline",
+        "distance_km": 0.1
+      }
+    },
+    {
+      "mmsi": "230174460",
+      "imo": "0",
+      "name": "L-317",
+      "callsign": "OHA4058",
+      "flag": null,
+      "ship_type": "unknown",
+      "lat": 60.542513,
+      "lon": 21.335275,
+      "speed": 1.2,
+      "course": 84.3,
+      "heading": 78.0,
+      "timestamp": "2026-12-06T20:05:42.564000+00:00",
+      "source": "digitraffic",
+      "risk_score": 6,
+      "risk_level": "Watch",
+      "triggered_rules": [
+        {
+          "rule_id": "infra_proximity_1km",
+          "points": 3,
+          "evidence": "0.2 km from pipeline EMODnet pipeline pipelines.176"
+        },
+        {
+          "rule_id": "zigzag_or_anchor_drag_proxy",
+          "points": 2,
+          "evidence": "Repeated large course changes in stored AIS positions"
+        },
+        {
+          "rule_id": "identity_change",
+          "points": 3,
+          "evidence": "Identity field changed compared with stored AIS position"
+        },
+        {
+          "rule_id": "repeat_sensitive_area_presence",
+          "points": 2,
+          "evidence": "Repeated stored presence inside a sensitive-area bounding box"
+        }
+      ],
+      "nearest_infrastructure": {
+        "name": "EMODnet pipeline pipelines.176",
+        "type": "pipeline",
+        "distance_km": 0.2
+      }
+    },
+    {
+      "mmsi": "230987940",
+      "imo": "0",
+      "name": "JOANNA SATURNA",
+      "callsign": "OJ2044",
+      "flag": null,
+      "ship_type": "unknown",
+      "lat": 60.155758,
+      "lon": 24.888582,
+      "speed": 0.0,
+      "course": 307.9,
+      "heading": 100.0,
+      "timestamp": "2026-12-06T20:04:45.274000+00:00",
+      "source": "digitraffic",
+      "risk_score": 6,
+      "risk_level": "Watch",
+      "triggered_rules": [
+        {
+          "rule_id": "infra_proximity_1km",
+          "points": 3,
+          "evidence": "0.2 km from pipeline EMODnet pipeline pipelines.105"
+        },
+        {
+          "rule_id": "zigzag_or_anchor_drag_proxy",
+          "points": 2,
+          "evidence": "Repeated large course changes in stored AIS positions"
+        },
+        {
+          "rule_id": "identity_change",
+          "points": 3,
+          "evidence": "Identity field changed compared with stored AIS position"
+        },
+        {
+          "rule_id": "repeat_sensitive_area_presence",
+          "points": 2,
+          "evidence": "Repeated stored presence inside a sensitive-area bounding box"
+        }
+      ],
+      "nearest_infrastructure": {
+        "name": "EMODnet pipeline pipelines.105",
+        "type": "pipeline",
+        "distance_km": 0.2
+      }
+    },
+    {
+      "mmsi": "230992370",
+      "imo": "0",
+      "name": "MT2301",
+      "callsign": "OI4788",
+      "flag": null,
+      "ship_type": "unknown",
+      "lat": 59.810133,
+      "lon": 22.9151,
+      "speed": 0.0,
+      "course": 213.5,
+      "heading": 92.0,
+      "timestamp": "2026-12-06T20:05:48.264000+00:00",
+      "source": "digitraffic",
+      "risk_score": 6,
+      "risk_level": "Watch",
+      "triggered_rules": [
+        {
+          "rule_id": "infra_proximity_1km",
+          "points": 3,
+          "evidence": "0.1 km from pipeline EMODnet pipeline pipelines.284"
+        },
+        {
+          "rule_id": "zigzag_or_anchor_drag_proxy",
+          "points": 2,
+          "evidence": "Repeated large course changes in stored AIS positions"
+        },
+        {
+          "rule_id": "identity_change",
+          "points": 3,
+          "evidence": "Identity field changed compared with stored AIS position"
+        },
+        {
+          "rule_id": "repeat_sensitive_area_presence",
+          "points": 2,
+          "evidence": "Repeated stored presence inside a sensitive-area bounding box"
+        }
+      ],
+      "nearest_infrastructure": {
+        "name": "EMODnet pipeline pipelines.284",
+        "type": "pipeline",
+        "distance_km": 0.1
+      }
+    },
+    {
+      "mmsi": "230113760",
+      "imo": "0",
+      "name": "KATHRINA",
+      "callsign": "OFPB",
+      "flag": null,
+      "ship_type": "unknown",
+      "lat": 60.1719,
+      "lon": 24.961898,
+      "speed": 0.0,
+      "course": 336.7,
+      "heading": 15.0,
+      "timestamp": "2026-12-06T20:05:24.103000+00:00",
+      "source": "digitraffic",
+      "risk_score": 6,
+      "risk_level": "Watch",
+      "triggered_rules": [
+        {
+          "rule_id": "infra_proximity_1km",
+          "points": 3,
+          "evidence": "0.8 km from pipeline EMODnet pipeline pipelines.85"
+        },
+        {
+          "rule_id": "zigzag_or_anchor_drag_proxy",
+          "points": 2,
+          "evidence": "Repeated large course changes in stored AIS positions"
+        },
+        {
+          "rule_id": "identity_change",
+          "points": 3,
+          "evidence": "Identity field changed compared with stored AIS position"
+        },
+        {
+          "rule_id": "repeat_sensitive_area_presence",
+          "points": 2,
+          "evidence": "Repeated stored presence inside a sensitive-area bounding box"
+        }
+      ],
+      "nearest_infrastructure": {
+        "name": "EMODnet pipeline pipelines.85",
+        "type": "pipeline",
+        "distance_km": 0.8
+      }
+    },
     {
       "mmsi": "305912000",
       "imo": "9341770",
@@ -393,35 +1785,6 @@
         "name": "EMODnet pipeline pipelines.98",
         "type": "pipeline",
         "distance_km": 0.6
-      }
-    },
-    {
-      "mmsi": "230992650",
-      "imo": "0",
-      "name": "URSUS",
-      "callsign": "OIRM",
-      "flag": null,
-      "ship_type": "cargo",
-      "lat": 60.161462,
-      "lon": 24.92335,
-      "speed": 0.0,
-      "course": 0.1,
-      "heading": 134.0,
-      "timestamp": "2026-12-06T10:13:10.760000+00:00",
-      "source": "digitraffic",
-      "risk_score": 3,
-      "risk_level": "Normal",
-      "triggered_rules": [
-        {
-          "rule_id": "infra_proximity_1km",
-          "points": 3,
-          "evidence": "0.9 km from pipeline EMODnet pipeline pipelines.39"
-        }
-      ],
-      "nearest_infrastructure": {
-        "name": "EMODnet pipeline pipelines.39",
-        "type": "pipeline",
-        "distance_km": 0.9
       }
     },
     {
@@ -889,35 +2252,6 @@
       }
     },
     {
-      "mmsi": "257974900",
-      "imo": null,
-      "name": "TRITON",
-      "callsign": null,
-      "flag": null,
-      "ship_type": "cargo",
-      "lat": 68.235235,
-      "lon": 14.580705,
-      "speed": 0.0,
-      "course": 0.0,
-      "heading": 0.0,
-      "timestamp": "2026-12-06T20:05:47+00:00",
-      "source": "barentswatch",
-      "risk_score": 3,
-      "risk_level": "Normal",
-      "triggered_rules": [
-        {
-          "rule_id": "infra_proximity_1km",
-          "points": 3,
-          "evidence": "0.2 km from cable EMODnet cable pcablesnve.496"
-        }
-      ],
-      "nearest_infrastructure": {
-        "name": "EMODnet cable pcablesnve.496",
-        "type": "cable",
-        "distance_km": 0.2
-      }
-    },
-    {
       "mmsi": "259031880",
       "imo": null,
       "name": "VARG",
@@ -1353,35 +2687,6 @@
       }
     },
     {
-      "mmsi": "257934800",
-      "imo": null,
-      "name": "STADDA",
-      "callsign": null,
-      "flag": null,
-      "ship_type": "cargo",
-      "lat": 68.43345,
-      "lon": 14.81569,
-      "speed": 0.1,
-      "course": 0.0,
-      "heading": 0.0,
-      "timestamp": "2026-12-06T20:05:22+00:00",
-      "source": "barentswatch",
-      "risk_score": 3,
-      "risk_level": "Normal",
-      "triggered_rules": [
-        {
-          "rule_id": "infra_proximity_1km",
-          "points": 3,
-          "evidence": "0.5 km from cable EMODnet cable pcablesnve.116"
-        }
-      ],
-      "nearest_infrastructure": {
-        "name": "EMODnet cable pcablesnve.116",
-        "type": "cable",
-        "distance_km": 0.5
-      }
-    },
-    {
       "mmsi": "257785000",
       "imo": null,
       "name": "NORBJORN",
@@ -1667,35 +2972,6 @@
       ],
       "nearest_infrastructure": {
         "name": "EMODnet cable pcablesnve.835",
-        "type": "cable",
-        "distance_km": 0.3
-      }
-    },
-    {
-      "mmsi": "258026620",
-      "imo": null,
-      "name": "TRITON",
-      "callsign": null,
-      "flag": null,
-      "ship_type": "cargo",
-      "lat": 68.087142,
-      "lon": 13.632825,
-      "speed": 0.2,
-      "course": 145.0,
-      "heading": 0.0,
-      "timestamp": "2026-12-06T20:05:51+00:00",
-      "source": "barentswatch",
-      "risk_score": 3,
-      "risk_level": "Normal",
-      "triggered_rules": [
-        {
-          "rule_id": "infra_proximity_1km",
-          "points": 3,
-          "evidence": "0.3 km from cable EMODnet cable pcablesnve.703"
-        }
-      ],
-      "nearest_infrastructure": {
-        "name": "EMODnet cable pcablesnve.703",
         "type": "cable",
         "distance_km": 0.3
       }
@@ -2078,35 +3354,6 @@
       }
     },
     {
-      "mmsi": "230993760",
-      "imo": "0",
-      "name": "KUHA",
-      "callsign": "OF-2451",
-      "flag": null,
-      "ship_type": "tug",
-      "lat": 60.237577,
-      "lon": 20.020067,
-      "speed": 0.0,
-      "course": 216.8,
-      "heading": 271.0,
-      "timestamp": "2026-12-06T20:05:45.734000+00:00",
-      "source": "digitraffic",
-      "risk_score": 2,
-      "risk_level": "Normal",
-      "triggered_rules": [
-        {
-          "rule_id": "infra_proximity_1km",
-          "points": 3,
-          "evidence": "0.1 km from pipeline EMODnet pipeline pipelines.322"
-        }
-      ],
-      "nearest_infrastructure": {
-        "name": "EMODnet pipeline pipelines.322",
-        "type": "pipeline",
-        "distance_km": 0.1
-      }
-    },
-    {
       "mmsi": "230947000",
       "imo": "9230256",
       "name": "AHTI",
@@ -2252,64 +3499,6 @@
       }
     },
     {
-      "mmsi": "230018670",
-      "imo": "0",
-      "name": "PILOT L-146",
-      "callsign": "OJ8002",
-      "flag": null,
-      "ship_type": "service",
-      "lat": 60.796475,
-      "lon": 21.37676,
-      "speed": 0.0,
-      "course": 164.5,
-      "heading": 511.0,
-      "timestamp": "2026-12-06T20:05:45.734000+00:00",
-      "source": "digitraffic",
-      "risk_score": 2,
-      "risk_level": "Normal",
-      "triggered_rules": [
-        {
-          "rule_id": "infra_proximity_1km",
-          "points": 3,
-          "evidence": "0.9 km from pipeline EMODnet pipeline pipelines.300"
-        }
-      ],
-      "nearest_infrastructure": {
-        "name": "EMODnet pipeline pipelines.300",
-        "type": "pipeline",
-        "distance_km": 0.9
-      }
-    },
-    {
-      "mmsi": "230991258",
-      "imo": "0",
-      "name": "TEKLA I",
-      "callsign": "OIRR",
-      "flag": null,
-      "ship_type": "unknown",
-      "lat": 60.460733,
-      "lon": 26.963883,
-      "speed": 0.0,
-      "course": 360.0,
-      "heading": 511.0,
-      "timestamp": "2026-12-06T20:05:43.428000+00:00",
-      "source": "digitraffic",
-      "risk_score": 2,
-      "risk_level": "Normal",
-      "triggered_rules": [
-        {
-          "rule_id": "infra_proximity_1km",
-          "points": 3,
-          "evidence": "0.1 km from pipeline EMODnet pipeline pipelines.390"
-        }
-      ],
-      "nearest_infrastructure": {
-        "name": "EMODnet pipeline pipelines.390",
-        "type": "pipeline",
-        "distance_km": 0.1
-      }
-    },
-    {
       "mmsi": "230644000",
       "imo": "8521464",
       "name": "LEONARDO",
@@ -2339,35 +3528,6 @@
       }
     },
     {
-      "mmsi": "230081290",
-      "imo": "0",
-      "name": "L152",
-      "callsign": "OH5309",
-      "flag": null,
-      "ship_type": "service",
-      "lat": 61.127262,
-      "lon": 21.471967,
-      "speed": 0.0,
-      "course": 115.8,
-      "heading": 175.0,
-      "timestamp": "2026-12-06T20:05:47.651000+00:00",
-      "source": "digitraffic",
-      "risk_score": 2,
-      "risk_level": "Normal",
-      "triggered_rules": [
-        {
-          "rule_id": "infra_proximity_5km",
-          "points": 2,
-          "evidence": "2.6 km from pipeline EMODnet pipeline pipelines.336"
-        }
-      ],
-      "nearest_infrastructure": {
-        "name": "EMODnet pipeline pipelines.336",
-        "type": "pipeline",
-        "distance_km": 2.6
-      }
-    },
-    {
       "mmsi": "352003639",
       "imo": "9545728",
       "name": "ENJOY PROSPERITY",
@@ -2394,35 +3554,6 @@
         "name": "NORD STREAM 1",
         "type": "pipeline",
         "distance_km": 4.5
-      }
-    },
-    {
-      "mmsi": "230093090",
-      "imo": "0",
-      "name": "PILOT L243",
-      "callsign": "OH6348",
-      "flag": null,
-      "ship_type": "service",
-      "lat": 60.275413,
-      "lon": 26.445533,
-      "speed": 0.0,
-      "course": 241.9,
-      "heading": 212.0,
-      "timestamp": "2026-12-06T20:05:43.139000+00:00",
-      "source": "digitraffic",
-      "risk_score": 2,
-      "risk_level": "Normal",
-      "triggered_rules": [
-        {
-          "rule_id": "infra_proximity_1km",
-          "points": 3,
-          "evidence": "0.2 km from pipeline EMODnet pipeline pipelines.468"
-        }
-      ],
-      "nearest_infrastructure": {
-        "name": "EMODnet pipeline pipelines.468",
-        "type": "pipeline",
-        "distance_km": 0.2
       }
     },
     {
@@ -2571,64 +3702,6 @@
       }
     },
     {
-      "mmsi": "230163320",
-      "imo": "0",
-      "name": "VILLE 2",
-      "callsign": "OHA2562",
-      "flag": null,
-      "ship_type": "tug",
-      "lat": 60.209833,
-      "lon": 22.085498,
-      "speed": 0.0,
-      "course": 185.0,
-      "heading": 287.0,
-      "timestamp": "2026-12-06T20:05:48.345000+00:00",
-      "source": "digitraffic",
-      "risk_score": 2,
-      "risk_level": "Normal",
-      "triggered_rules": [
-        {
-          "rule_id": "infra_proximity_5km",
-          "points": 2,
-          "evidence": "4.5 km from pipeline EMODnet pipeline pipelines.123"
-        }
-      ],
-      "nearest_infrastructure": {
-        "name": "EMODnet pipeline pipelines.123",
-        "type": "pipeline",
-        "distance_km": 4.5
-      }
-    },
-    {
-      "mmsi": "230113940",
-      "imo": "0",
-      "name": "PILOT L133",
-      "callsign": "OG-8951",
-      "flag": null,
-      "ship_type": "service",
-      "lat": 60.275123,
-      "lon": 26.445568,
-      "speed": 0.0,
-      "course": 327.3,
-      "heading": 227.0,
-      "timestamp": "2026-12-06T20:05:49.496000+00:00",
-      "source": "digitraffic",
-      "risk_score": 2,
-      "risk_level": "Normal",
-      "triggered_rules": [
-        {
-          "rule_id": "infra_proximity_1km",
-          "points": 3,
-          "evidence": "0.2 km from pipeline EMODnet pipeline pipelines.468"
-        }
-      ],
-      "nearest_infrastructure": {
-        "name": "EMODnet pipeline pipelines.468",
-        "type": "pipeline",
-        "distance_km": 0.2
-      }
-    },
-    {
       "mmsi": "230992970",
       "imo": "8006828",
       "name": "VIIKARI",
@@ -2716,35 +3789,6 @@
       }
     },
     {
-      "mmsi": "230111650",
-      "imo": "0",
-      "name": "GAIA",
-      "callsign": "OF-4195",
-      "flag": null,
-      "ship_type": "service",
-      "lat": 60.442897,
-      "lon": 22.152767,
-      "speed": 0.0,
-      "course": 118.3,
-      "heading": 511.0,
-      "timestamp": "2026-12-06T20:04:21.586000+00:00",
-      "source": "digitraffic",
-      "risk_score": 2,
-      "risk_level": "Normal",
-      "triggered_rules": [
-        {
-          "rule_id": "infra_proximity_5km",
-          "points": 2,
-          "evidence": "1.3 km from pipeline EMODnet pipeline pipelines.81"
-        }
-      ],
-      "nearest_infrastructure": {
-        "name": "EMODnet pipeline pipelines.81",
-        "type": "pipeline",
-        "distance_km": 1.3
-      }
-    },
-    {
       "mmsi": "246457000",
       "imo": "9196187",
       "name": "WESTBORG",
@@ -2771,35 +3815,6 @@
         "name": "EMODnet pipeline pipelines.219",
         "type": "pipeline",
         "distance_km": 3.5
-      }
-    },
-    {
-      "mmsi": "230055040",
-      "imo": "0",
-      "name": "MIINA",
-      "callsign": "OH-3114",
-      "flag": null,
-      "ship_type": "service",
-      "lat": 60.14894,
-      "lon": 25.035773,
-      "speed": 0.0,
-      "course": 360.0,
-      "heading": 511.0,
-      "timestamp": "2026-12-06T20:02:53.809000+00:00",
-      "source": "digitraffic",
-      "risk_score": 2,
-      "risk_level": "Normal",
-      "triggered_rules": [
-        {
-          "rule_id": "infra_proximity_1km",
-          "points": 3,
-          "evidence": "0.3 km from pipeline EMODnet pipeline pipelines.264"
-        }
-      ],
-      "nearest_infrastructure": {
-        "name": "EMODnet pipeline pipelines.264",
-        "type": "pipeline",
-        "distance_km": 0.3
       }
     },
     {
@@ -2858,35 +3873,6 @@
         "name": "EMODnet pipeline pipelines.98",
         "type": "pipeline",
         "distance_km": 0.8
-      }
-    },
-    {
-      "mmsi": "230109470",
-      "imo": "0",
-      "name": "PILOT L129",
-      "callsign": null,
-      "flag": null,
-      "ship_type": "service",
-      "lat": 59.808843,
-      "lon": 22.910578,
-      "speed": 0.0,
-      "course": 200.3,
-      "heading": 153.0,
-      "timestamp": "2026-12-06T20:05:44.720000+00:00",
-      "source": "digitraffic",
-      "risk_score": 2,
-      "risk_level": "Normal",
-      "triggered_rules": [
-        {
-          "rule_id": "infra_proximity_1km",
-          "points": 3,
-          "evidence": "0.0 km from pipeline EMODnet pipeline pipelines.231"
-        }
-      ],
-      "nearest_infrastructure": {
-        "name": "EMODnet pipeline pipelines.231",
-        "type": "pipeline",
-        "distance_km": 0.0
       }
     },
     {
@@ -3064,93 +4050,6 @@
       }
     },
     {
-      "mmsi": "230038800",
-      "imo": "0",
-      "name": "PILOT L241",
-      "callsign": "OJ9747",
-      "flag": null,
-      "ship_type": "service",
-      "lat": 61.126628,
-      "lon": 21.4448,
-      "speed": 0.1,
-      "course": 108.6,
-      "heading": 195.0,
-      "timestamp": "2026-12-06T20:05:48.345000+00:00",
-      "source": "digitraffic",
-      "risk_score": 2,
-      "risk_level": "Normal",
-      "triggered_rules": [
-        {
-          "rule_id": "infra_proximity_5km",
-          "points": 2,
-          "evidence": "1.3 km from pipeline EMODnet pipeline pipelines.336"
-        }
-      ],
-      "nearest_infrastructure": {
-        "name": "EMODnet pipeline pipelines.336",
-        "type": "pipeline",
-        "distance_km": 1.3
-      }
-    },
-    {
-      "mmsi": "230094210",
-      "imo": "0",
-      "name": "KAAKKOISTUULI",
-      "callsign": "OH6440",
-      "flag": null,
-      "ship_type": "service",
-      "lat": 60.206752,
-      "lon": 25.105047,
-      "speed": 0.1,
-      "course": 235.0,
-      "heading": 511.0,
-      "timestamp": "2026-12-06T20:05:51.801000+00:00",
-      "source": "digitraffic",
-      "risk_score": 2,
-      "risk_level": "Normal",
-      "triggered_rules": [
-        {
-          "rule_id": "infra_proximity_5km",
-          "points": 2,
-          "evidence": "1.0 km from pipeline EMODnet pipeline pipelines.295"
-        }
-      ],
-      "nearest_infrastructure": {
-        "name": "EMODnet pipeline pipelines.295",
-        "type": "pipeline",
-        "distance_km": 1.0
-      }
-    },
-    {
-      "mmsi": "230045250",
-      "imo": "0",
-      "name": "PILOT L148",
-      "callsign": "OH2244",
-      "flag": null,
-      "ship_type": "service",
-      "lat": 59.782248,
-      "lon": 21.370548,
-      "speed": 0.0,
-      "course": 190.5,
-      "heading": 215.0,
-      "timestamp": "2026-12-06T20:05:49.311000+00:00",
-      "source": "digitraffic",
-      "risk_score": 2,
-      "risk_level": "Normal",
-      "triggered_rules": [
-        {
-          "rule_id": "infra_proximity_1km",
-          "points": 3,
-          "evidence": "0.3 km from pipeline EMODnet pipeline pipelines.497"
-        }
-      ],
-      "nearest_infrastructure": {
-        "name": "EMODnet pipeline pipelines.497",
-        "type": "pipeline",
-        "distance_km": 0.3
-      }
-    },
-    {
       "mmsi": "630001299",
       "imo": "9131254",
       "name": "HDX HONGYUAN",
@@ -3177,122 +4076,6 @@
         "name": "NORD STREAM 1",
         "type": "pipeline",
         "distance_km": 4.3
-      }
-    },
-    {
-      "mmsi": "230028670",
-      "imo": "0",
-      "name": "HECTOR",
-      "callsign": "OJ8882",
-      "flag": null,
-      "ship_type": "service",
-      "lat": 59.837735,
-      "lon": 23.294113,
-      "speed": 0.0,
-      "course": 189.8,
-      "heading": 188.0,
-      "timestamp": "2026-12-06T20:05:51.424000+00:00",
-      "source": "digitraffic",
-      "risk_score": 2,
-      "risk_level": "Normal",
-      "triggered_rules": [
-        {
-          "rule_id": "infra_proximity_5km",
-          "points": 2,
-          "evidence": "1.7 km from pipeline EMODnet pipeline pipelines.290"
-        }
-      ],
-      "nearest_infrastructure": {
-        "name": "EMODnet pipeline pipelines.290",
-        "type": "pipeline",
-        "distance_km": 1.7
-      }
-    },
-    {
-      "mmsi": "230991780",
-      "imo": "0",
-      "name": "JOONAS",
-      "callsign": "OI4812",
-      "flag": null,
-      "ship_type": "tug",
-      "lat": 61.133487,
-      "lon": 21.440552,
-      "speed": 0.0,
-      "course": 199.5,
-      "heading": 132.0,
-      "timestamp": "2026-12-06T20:05:43.579000+00:00",
-      "source": "digitraffic",
-      "risk_score": 2,
-      "risk_level": "Normal",
-      "triggered_rules": [
-        {
-          "rule_id": "infra_proximity_1km",
-          "points": 3,
-          "evidence": "0.8 km from pipeline EMODnet pipeline pipelines.336"
-        }
-      ],
-      "nearest_infrastructure": {
-        "name": "EMODnet pipeline pipelines.336",
-        "type": "pipeline",
-        "distance_km": 0.8
-      }
-    },
-    {
-      "mmsi": "230060890",
-      "imo": "0",
-      "name": "PILOT L150",
-      "callsign": "OH3640",
-      "flag": null,
-      "ship_type": "service",
-      "lat": 60.275177,
-      "lon": 26.445463,
-      "speed": 0.0,
-      "course": 137.9,
-      "heading": 224.0,
-      "timestamp": "2026-12-06T20:05:43.387000+00:00",
-      "source": "digitraffic",
-      "risk_score": 2,
-      "risk_level": "Normal",
-      "triggered_rules": [
-        {
-          "rule_id": "infra_proximity_1km",
-          "points": 3,
-          "evidence": "0.2 km from pipeline EMODnet pipeline pipelines.468"
-        }
-      ],
-      "nearest_infrastructure": {
-        "name": "EMODnet pipeline pipelines.468",
-        "type": "pipeline",
-        "distance_km": 0.2
-      }
-    },
-    {
-      "mmsi": "230983340",
-      "imo": "0",
-      "name": "RESCUE JANNE MALEN",
-      "callsign": "OJKK",
-      "flag": null,
-      "ship_type": "service",
-      "lat": 60.798037,
-      "lon": 21.386558,
-      "speed": 0.0,
-      "course": 193.2,
-      "heading": 333.0,
-      "timestamp": "2026-12-06T20:01:35.222000+00:00",
-      "source": "digitraffic",
-      "risk_score": 2,
-      "risk_level": "Normal",
-      "triggered_rules": [
-        {
-          "rule_id": "infra_proximity_1km",
-          "points": 3,
-          "evidence": "0.8 km from pipeline EMODnet pipeline pipelines.44"
-        }
-      ],
-      "nearest_infrastructure": {
-        "name": "EMODnet pipeline pipelines.44",
-        "type": "pipeline",
-        "distance_km": 0.8
       }
     },
     {
@@ -3383,64 +4166,6 @@
       }
     },
     {
-      "mmsi": "230174460",
-      "imo": "0",
-      "name": "L-317",
-      "callsign": "OHA4058",
-      "flag": null,
-      "ship_type": "unknown",
-      "lat": 60.542513,
-      "lon": 21.335275,
-      "speed": 1.2,
-      "course": 84.3,
-      "heading": 78.0,
-      "timestamp": "2026-12-06T20:05:42.564000+00:00",
-      "source": "digitraffic",
-      "risk_score": 2,
-      "risk_level": "Normal",
-      "triggered_rules": [
-        {
-          "rule_id": "infra_proximity_1km",
-          "points": 3,
-          "evidence": "0.2 km from pipeline EMODnet pipeline pipelines.176"
-        }
-      ],
-      "nearest_infrastructure": {
-        "name": "EMODnet pipeline pipelines.176",
-        "type": "pipeline",
-        "distance_km": 0.2
-      }
-    },
-    {
-      "mmsi": "230161450",
-      "imo": "0",
-      "name": "L248",
-      "callsign": "OHA2259",
-      "flag": null,
-      "ship_type": "service",
-      "lat": 60.79639,
-      "lon": 21.376828,
-      "speed": 0.1,
-      "course": 128.7,
-      "heading": 43.0,
-      "timestamp": "2026-12-06T20:05:43.579000+00:00",
-      "source": "digitraffic",
-      "risk_score": 2,
-      "risk_level": "Normal",
-      "triggered_rules": [
-        {
-          "rule_id": "infra_proximity_1km",
-          "points": 3,
-          "evidence": "1.0 km from pipeline EMODnet pipeline pipelines.300"
-        }
-      ],
-      "nearest_infrastructure": {
-        "name": "EMODnet pipeline pipelines.300",
-        "type": "pipeline",
-        "distance_km": 1.0
-      }
-    },
-    {
       "mmsi": "230061040",
       "imo": "4544028",
       "name": "SUURSAARI",
@@ -3525,93 +4250,6 @@
         "name": "EMODnet pipeline pipelines.44",
         "type": "pipeline",
         "distance_km": 1.2
-      }
-    },
-    {
-      "mmsi": "230987940",
-      "imo": "0",
-      "name": "JOANNA SATURNA",
-      "callsign": "OJ2044",
-      "flag": null,
-      "ship_type": "unknown",
-      "lat": 60.155758,
-      "lon": 24.888582,
-      "speed": 0.0,
-      "course": 307.9,
-      "heading": 100.0,
-      "timestamp": "2026-12-06T20:04:45.274000+00:00",
-      "source": "digitraffic",
-      "risk_score": 2,
-      "risk_level": "Normal",
-      "triggered_rules": [
-        {
-          "rule_id": "infra_proximity_1km",
-          "points": 3,
-          "evidence": "0.2 km from pipeline EMODnet pipeline pipelines.105"
-        }
-      ],
-      "nearest_infrastructure": {
-        "name": "EMODnet pipeline pipelines.105",
-        "type": "pipeline",
-        "distance_km": 0.2
-      }
-    },
-    {
-      "mmsi": "230125910",
-      "imo": "0",
-      "name": "PILOT L-139",
-      "callsign": "OJ-3545",
-      "flag": null,
-      "ship_type": "service",
-      "lat": 60.169587,
-      "lon": 24.96434,
-      "speed": 0.0,
-      "course": 159.1,
-      "heading": 180.0,
-      "timestamp": "2026-12-06T20:05:44.542000+00:00",
-      "source": "digitraffic",
-      "risk_score": 2,
-      "risk_level": "Normal",
-      "triggered_rules": [
-        {
-          "rule_id": "infra_proximity_5km",
-          "points": 2,
-          "evidence": "1.0 km from pipeline EMODnet pipeline pipelines.85"
-        }
-      ],
-      "nearest_infrastructure": {
-        "name": "EMODnet pipeline pipelines.85",
-        "type": "pipeline",
-        "distance_km": 1.0
-      }
-    },
-    {
-      "mmsi": "230025040",
-      "imo": "0",
-      "name": "TUIKKU",
-      "callsign": "OJ8590",
-      "flag": null,
-      "ship_type": "service",
-      "lat": 61.132102,
-      "lon": 21.449142,
-      "speed": 0.0,
-      "course": 38.0,
-      "heading": 35.0,
-      "timestamp": "2026-12-06T20:05:48.183000+00:00",
-      "source": "digitraffic",
-      "risk_score": 2,
-      "risk_level": "Normal",
-      "triggered_rules": [
-        {
-          "rule_id": "infra_proximity_5km",
-          "points": 2,
-          "evidence": "1.3 km from pipeline EMODnet pipeline pipelines.336"
-        }
-      ],
-      "nearest_infrastructure": {
-        "name": "EMODnet pipeline pipelines.336",
-        "type": "pipeline",
-        "distance_km": 1.3
       }
     },
     {
@@ -3789,35 +4427,6 @@
       }
     },
     {
-      "mmsi": "230119910",
-      "imo": "0",
-      "name": "RM-11",
-      "callsign": "OJ2643",
-      "flag": null,
-      "ship_type": "service",
-      "lat": 59.979168,
-      "lon": 23.434315,
-      "speed": 0.0,
-      "course": 297.1,
-      "heading": 231.0,
-      "timestamp": "2026-12-06T20:05:40.592000+00:00",
-      "source": "digitraffic",
-      "risk_score": 2,
-      "risk_level": "Normal",
-      "triggered_rules": [
-        {
-          "rule_id": "infra_proximity_1km",
-          "points": 3,
-          "evidence": "0.4 km from pipeline EMODnet pipeline pipelines.144"
-        }
-      ],
-      "nearest_infrastructure": {
-        "name": "EMODnet pipeline pipelines.144",
-        "type": "pipeline",
-        "distance_km": 0.4
-      }
-    },
-    {
       "mmsi": "276859000",
       "imo": "9892690",
       "name": "MYSTAR",
@@ -3902,93 +4511,6 @@
         "name": "NORD STREAM 1",
         "type": "pipeline",
         "distance_km": 3.5
-      }
-    },
-    {
-      "mmsi": "230175570",
-      "imo": "0",
-      "name": "RESCUE WEST",
-      "callsign": "OHA4222",
-      "flag": null,
-      "ship_type": "service",
-      "lat": 60.21926,
-      "lon": 19.538542,
-      "speed": 0.0,
-      "course": 165.2,
-      "heading": 308.0,
-      "timestamp": "2026-12-06T20:05:45.174000+00:00",
-      "source": "digitraffic",
-      "risk_score": 2,
-      "risk_level": "Normal",
-      "triggered_rules": [
-        {
-          "rule_id": "infra_proximity_1km",
-          "points": 3,
-          "evidence": "0.1 km from pipeline EMODnet pipeline pipelines.252"
-        }
-      ],
-      "nearest_infrastructure": {
-        "name": "EMODnet pipeline pipelines.252",
-        "type": "pipeline",
-        "distance_km": 0.1
-      }
-    },
-    {
-      "mmsi": "230151360",
-      "imo": "0",
-      "name": "ARAMIS",
-      "callsign": "OH9009",
-      "flag": null,
-      "ship_type": "cargo",
-      "lat": 60.314493,
-      "lon": 25.552088,
-      "speed": 0.0,
-      "course": 185.3,
-      "heading": 511.0,
-      "timestamp": "2026-12-06T20:05:45.562000+00:00",
-      "source": "digitraffic",
-      "risk_score": 2,
-      "risk_level": "Normal",
-      "triggered_rules": [
-        {
-          "rule_id": "infra_proximity_5km",
-          "points": 2,
-          "evidence": "1.2 km from pipeline EMODnet pipeline pipelines.98"
-        }
-      ],
-      "nearest_infrastructure": {
-        "name": "EMODnet pipeline pipelines.98",
-        "type": "pipeline",
-        "distance_km": 1.2
-      }
-    },
-    {
-      "mmsi": "230992370",
-      "imo": "0",
-      "name": "MT2301",
-      "callsign": "OI4788",
-      "flag": null,
-      "ship_type": "unknown",
-      "lat": 59.810133,
-      "lon": 22.9151,
-      "speed": 0.0,
-      "course": 213.5,
-      "heading": 92.0,
-      "timestamp": "2026-12-06T20:05:48.264000+00:00",
-      "source": "digitraffic",
-      "risk_score": 2,
-      "risk_level": "Normal",
-      "triggered_rules": [
-        {
-          "rule_id": "infra_proximity_1km",
-          "points": 3,
-          "evidence": "0.1 km from pipeline EMODnet pipeline pipelines.284"
-        }
-      ],
-      "nearest_infrastructure": {
-        "name": "EMODnet pipeline pipelines.284",
-        "type": "pipeline",
-        "distance_km": 0.1
       }
     },
     {
@@ -4079,35 +4601,6 @@
       }
     },
     {
-      "mmsi": "230017340",
-      "imo": "0",
-      "name": "PILOT L145",
-      "callsign": "OJ7875",
-      "flag": null,
-      "ship_type": "service",
-      "lat": 60.013462,
-      "lon": 23.946042,
-      "speed": 0.0,
-      "course": 258.3,
-      "heading": 27.0,
-      "timestamp": "2026-12-06T20:05:42.243000+00:00",
-      "source": "digitraffic",
-      "risk_score": 2,
-      "risk_level": "Normal",
-      "triggered_rules": [
-        {
-          "rule_id": "infra_proximity_1km",
-          "points": 3,
-          "evidence": "1.0 km from pipeline Balticconnector"
-        }
-      ],
-      "nearest_infrastructure": {
-        "name": "Balticconnector",
-        "type": "pipeline",
-        "distance_km": 1.0
-      }
-    },
-    {
       "mmsi": "276858000",
       "imo": "9875874",
       "name": "SELENE",
@@ -4192,35 +4685,6 @@
         "name": "NORD STREAM 1",
         "type": "pipeline",
         "distance_km": 2.1
-      }
-    },
-    {
-      "mmsi": "230113760",
-      "imo": "0",
-      "name": "KATHRINA",
-      "callsign": "OFPB",
-      "flag": null,
-      "ship_type": "unknown",
-      "lat": 60.1719,
-      "lon": 24.961898,
-      "speed": 0.0,
-      "course": 336.7,
-      "heading": 15.0,
-      "timestamp": "2026-12-06T20:05:24.103000+00:00",
-      "source": "digitraffic",
-      "risk_score": 2,
-      "risk_level": "Normal",
-      "triggered_rules": [
-        {
-          "rule_id": "infra_proximity_1km",
-          "points": 3,
-          "evidence": "0.8 km from pipeline EMODnet pipeline pipelines.85"
-        }
-      ],
-      "nearest_infrastructure": {
-        "name": "EMODnet pipeline pipelines.85",
-        "type": "pipeline",
-        "distance_km": 0.8
       }
     },
     {

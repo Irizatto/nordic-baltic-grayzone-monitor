@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T20:06:09.072663+00:00",
+  "generated_at": "2026-12-06T21:05:06.731824+00:00",
   "mode": "live",
   "sources": [
     "barentswatch",
@@ -21,27 +21,31 @@
     },
     "gfw_sar": {
       "status": "error_kept_old_data",
-      "timestamp": "2026-12-06T07:58:10.405973+00:00",
+      "timestamp": "2026-12-06T21:05:01.429680+00:00",
       "records_fetched": 0,
       "records_published": 3356,
       "detail": "GFW request unavailable; previous published SAR should be retained: 404 Client Error: Not Found for url: https://gateway.api.globalfishingwatch.org/v3/4wings/report?spatial-resolution=HIGH&temporal-resolution=HOURLY&datasets%5B0%5D=public-global-sar-presence%3Alatest&date-range=2026-11-29%2C2026-12-06&format=JSON&filters%5B0%5D=matched%3D%27true%27&group-by=VESSEL_ID Reused 3356 previous detections."
     },
     "emodnet": {
-      "status": "ok",
-      "timestamp": "2026-12-06T20:05:39.646077+00:00",
-      "records_fetched": 1472,
+      "status": "error_kept_old_data",
+      "timestamp": "2026-12-06T20:47:14.504912+00:00",
+      "records_fetched": 0,
       "records_published": 1472,
       "detail": "EMODnet WFS infrastructure snapshot; public-source coverage and precision vary by originator."
     },
     "helcom": {
       "status": "ok",
-      "timestamp": "2026-12-06T20:05:48.830591+00:00",
+      "timestamp": "2026-12-06T21:04:53.825763+00:00",
       "records_fetched": 188,
       "records_published": 187,
       "detail": "HELCOM MADS Marine Protected Areas public GeoJSON snapshot."
     }
   },
   "fallbacks": [
-    "Mock records remain clearly labelled when a live source or credential is unavailable."
+    "Mock records remain clearly labelled when a live source or credential is unavailable.",
+    "cables: No valid live EMODnet features were returned; existing snapshot retained. emodnet:bshcontiscables: RuntimeError: EMODnet request failed after 3 attempts: HTTPSConnectionPool(host='ows.emodnet-humanactivities.eu', port=443): Read timed out. (read timeout=60) | emodnet:pcablesbshcontis: RuntimeError: EMODnet request failed after 3 attempts: HTTPSConnectionPool(host='ows.emodnet-humanactivities.eu', port=443): Read timed out. (read timeout=60) | emodnet:pcablesnve: RuntimeError: EMODnet request failed after 3 attempts: HTTPSConnectionPool(host='ows.emodnet-humanactivities.eu', port=443): Read timed out. (read timeout=60)",
+    "pipelines: No valid live EMODnet features were returned; existing snapshot retained. emodnet:pipelines: RuntimeError: EMODnet request failed after 3 attempts: HTTPSConnectionPool(host='ows.emodnet-humanactivities.eu', port=443): Read timed out. (read timeout=60)",
+    "ports: No valid live EMODnet features were returned; existing snapshot retained. emodnet:portlocations: RuntimeError: EMODnet request failed after 3 attempts: HTTPSConnectionPool(host='ows.emodnet-humanactivities.eu', port=443): Read timed out. (read timeout=60)",
+    "windfarms: No valid live EMODnet features were returned; existing snapshot retained. emodnet:windfarmspoly: RuntimeError: EMODnet request failed after 3 attempts: 522 Server Error: <none> for url: https://ows.emodnet-humanactivities.eu/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=emodnet%3Awindfarmspoly&bbox=9.0%2C53.5%2C31.0%2C66.0%2CEPSG%3A4326&srsName=EPSG%3A4326&outputFormat=application%2Fjson&count=1000&startIndex=0"
   ]
 }

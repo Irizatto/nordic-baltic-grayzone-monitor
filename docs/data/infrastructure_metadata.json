@@ -1,58 +1,45 @@
 {
-  "generated_at": "2026-12-06T20:05:39.646077+00:00",
+  "generated_at": "2026-12-06T20:47:14.504912+00:00",
   "source": "emodnet_human_activities",
   "source_url": "https://ows.emodnet-humanactivities.eu/wfs?SERVICE=WFS&REQUEST=GetCapabilities&VERSION=2.0.0",
-  "status": "ok",
-  "records_fetched": 1472,
+  "status": "error_kept_old_data",
+  "records_fetched": 0,
   "records_published": 1472,
   "layers": {
     "cables": {
-      "status": "ok",
-      "records_fetched": 503,
+      "status": "error_kept_old_data",
+      "records_fetched": 0,
       "records_published": 503,
-      "schematic_supplement": 0,
-      "source_layers": [
-        "emodnet:bshcontiscables",
-        "emodnet:pcablesbshcontis",
-        "emodnet:pcablesnve"
-      ],
-      "warnings": [],
-      "detail": "Fetched 503 public EMODnet features from 3 WFS layer(s)."
+      "source_layers": [],
+      "detail": "No valid live EMODnet features were returned; existing snapshot retained. emodnet:bshcontiscables: RuntimeError: EMODnet request failed after 3 attempts: HTTPSConnectionPool(host='ows.emodnet-humanactivities.eu', port=443): Read timed out. (read timeout=60) | emodnet:pcablesbshcontis: RuntimeError: EMODnet request failed after 3 attempts: HTTPSConnectionPool(host='ows.emodnet-humanactivities.eu', port=443): Read timed out. (read timeout=60) | emodnet:pcablesnve: RuntimeError: EMODnet request failed after 3 attempts: HTTPSConnectionPool(host='ows.emodnet-humanactivities.eu', port=443): Read timed out. (read timeout=60)"
     },
     "pipelines": {
-      "status": "ok",
-      "records_fetched": 553,
+      "status": "error_kept_old_data",
+      "records_fetched": 0,
       "records_published": 553,
-      "schematic_supplement": 0,
-      "source_layers": [
-        "emodnet:pipelines"
-      ],
-      "warnings": [],
-      "detail": "Fetched 553 public EMODnet features from 1 WFS layer(s)."
+      "source_layers": [],
+      "detail": "No valid live EMODnet features were returned; existing snapshot retained. emodnet:pipelines: RuntimeError: EMODnet request failed after 3 attempts: HTTPSConnectionPool(host='ows.emodnet-humanactivities.eu', port=443): Read timed out. (read timeout=60)"
     },
     "ports": {
-      "status": "ok",
-      "records_fetched": 243,
+      "status": "error_kept_old_data",
+      "records_fetched": 0,
       "records_published": 243,
-      "schematic_supplement": 0,
-      "source_layers": [
-        "emodnet:portlocations"
-      ],
-      "warnings": [],
-      "detail": "Fetched 243 public EMODnet features from 1 WFS layer(s)."
+      "source_layers": [],
+      "detail": "No valid live EMODnet features were returned; existing snapshot retained. emodnet:portlocations: RuntimeError: EMODnet request failed after 3 attempts: HTTPSConnectionPool(host='ows.emodnet-humanactivities.eu', port=443): Read timed out. (read timeout=60)"
     },
     "windfarms": {
-      "status": "ok",
-      "records_fetched": 173,
+      "status": "error_kept_old_data",
+      "records_fetched": 0,
       "records_published": 173,
-      "schematic_supplement": 0,
-      "source_layers": [
-        "emodnet:windfarmspoly"
-      ],
-      "warnings": [],
-      "detail": "Fetched 173 public EMODnet features from 1 WFS layer(s)."
+      "source_layers": [],
+      "detail": "No valid live EMODnet features were returned; existing snapshot retained. emodnet:windfarmspoly: RuntimeError: EMODnet request failed after 3 attempts: 522 Server Error: <none> for url: https://ows.emodnet-humanactivities.eu/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=emodnet%3Awindfarmspoly&bbox=9.0%2C53.5%2C31.0%2C66.0%2CEPSG%3A4326&srsName=EPSG%3A4326&outputFormat=application%2Fjson&count=1000&startIndex=0"
     }
   },
-  "fallbacks": [],
+  "fallbacks": [
+    "cables: No valid live EMODnet features were returned; existing snapshot retained. emodnet:bshcontiscables: RuntimeError: EMODnet request failed after 3 attempts: HTTPSConnectionPool(host='ows.emodnet-humanactivities.eu', port=443): Read timed out. (read timeout=60) | emodnet:pcablesbshcontis: RuntimeError: EMODnet request failed after 3 attempts: HTTPSConnectionPool(host='ows.emodnet-humanactivities.eu', port=443): Read timed out. (read timeout=60) | emodnet:pcablesnve: RuntimeError: EMODnet request failed after 3 attempts: HTTPSConnectionPool(host='ows.emodnet-humanactivities.eu', port=443): Read timed out. (read timeout=60)",
+    "pipelines: No valid live EMODnet features were returned; existing snapshot retained. emodnet:pipelines: RuntimeError: EMODnet request failed after 3 attempts: HTTPSConnectionPool(host='ows.emodnet-humanactivities.eu', port=443): Read timed out. (read timeout=60)",
+    "ports: No valid live EMODnet features were returned; existing snapshot retained. emodnet:portlocations: RuntimeError: EMODnet request failed after 3 attempts: HTTPSConnectionPool(host='ows.emodnet-humanactivities.eu', port=443): Read timed out. (read timeout=60)",
+    "windfarms: No valid live EMODnet features were returned; existing snapshot retained. emodnet:windfarmspoly: RuntimeError: EMODnet request failed after 3 attempts: 522 Server Error: <none> for url: https://ows.emodnet-humanactivities.eu/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=emodnet%3Awindfarmspoly&bbox=9.0%2C53.5%2C31.0%2C66.0%2CEPSG%3A4326&srsName=EPSG%3A4326&outputFormat=application%2Fjson&count=1000&startIndex=0"
+  ],
   "detail": "EMODnet WFS infrastructure snapshot; public-source coverage and precision vary by originator."
 }
